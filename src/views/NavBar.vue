@@ -10,7 +10,7 @@
         <div class="flex-shrink-0 cursor-pointer group" @click="handleNavigation('/index')">
           <span
             class="font-mono text-xl font-bold text-cyan-300 group-hover:text-cyan-100 transition-colors duration-300"
-          >张同学 /&gt;</span>
+          >张同学's Coding World</span>
         </div>
 
         <!-- 桌面端导航菜单 (md及以上屏幕显示) -->

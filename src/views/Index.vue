@@ -16,7 +16,6 @@ const coreTech = ref([
 
 // 导航按钮数据
 const navItems = ref([
-  { name: '技术博客', link: '#blog', icon: '📝' },
   { name: '项目作品', link: '#projects', icon: '🚀' },
   { name: '关于我', link: '#about', icon: '👨‍💻' },
   { name: '联系方式', link: '#contact', icon: '📧' }
