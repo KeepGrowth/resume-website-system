@@ -20,7 +20,7 @@ export default defineConfig({
     })
   ],
   server: {
-    port: 8080,
+    port: 8085,
     host: true, // 允许内网访问
     allowedHosts: [
       '859707243.xyz',

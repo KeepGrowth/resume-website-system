@@ -1,12 +1,16 @@
 <template>
   <!-- 导航栏外层：固定定位、深色背景、毛玻璃效果 -->
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-gray-900/80 backdrop-blur-lg border-b border-cyan-900/30 shadow-lg shadow-cyan-500/5">
+  <nav
+    class="fixed top-0 left-0 right-0 z-50 bg-gray-900/80 backdrop-blur-lg border-b border-cyan-900/30 shadow-lg shadow-cyan-500/5"
+  >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
 
         <!-- Logo / 个人标识 -->
-        <div class="flex-shrink-0 cursor-pointer group">
-          <span class="font-mono text-xl font-bold text-cyan-300 group-hover:text-cyan-100 transition-colors duration-300">张同学 /&gt;</span>
+        <div class="flex-shrink-0 cursor-pointer group" @click="handleNavigation('/index')">
+          <span
+            class="font-mono text-xl font-bold text-cyan-300 group-hover:text-cyan-100 transition-colors duration-300"
+          >张同学 /&gt;</span>
         </div>
 
         <!-- 桌面端导航菜单 (md及以上屏幕显示) -->
@@ -16,13 +20,13 @@
               v-for="item in navItems"
               :key="item.name"
               href="#"
-              @click.prevent="currentTab = item.name"
+              @click.prevent="handleNavigation(item.href, item.targetWay)"
               class="font-mono text-sm transition-all duration-300 hover:scale-105 px-3 py-2 rounded-md"
               :class="[
-              currentTab === item.name
-                ? 'text-cyan-300 border-b-2 border-cyan-500' // 选中状态：青色高亮
-                : 'text-cyan-100 hover:text-cyan-50 hover:bg-cyan-900/20' // 默认状态：柔和青白
-            ]"
+                currentTab === item.name
+                  ? 'text-cyan-300 border-b-2 border-cyan-500'
+                  : 'text-cyan-100 hover:text-cyan-50 hover:bg-cyan-900/20'
+              ]"
             >
               {{ item.name }}
             </a>
@@ -78,14 +82,15 @@
         <a
           v-for="item in navItems"
           :key="item.name"
-          href="#"
-          @click.prevent="currentTab = item.name; isMobileMenuOpen = false"
+          :href="item.href"
+          :target="item.targetWay"
+          @click.prevent="handleNavigation(item.href, item.targetWay)"
           class="font-mono block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200"
           :class="[
-          currentTab === item.name
-            ? 'text-cyan-300 bg-cyan-900/30'
-            : 'text-cyan-100 hover:text-cyan-50 hover:bg-cyan-900/20'
-        ]"
+            currentTab === item.name
+              ? 'text-cyan-300 bg-cyan-900/30'
+              : 'text-cyan-100 hover:text-cyan-50 hover:bg-cyan-900/20'
+          ]"
         >
           {{ item.name }}
         </a>
@@ -96,19 +101,63 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router' // 引入 Vue Router
+
+// 初始化路由实例
+const router = useRouter()
 
 // 当前选中的导航项
 const currentTab = ref('首页')
 // 移动端菜单展开状态
 const isMobileMenuOpen = ref(false)
 
-// 导航数据
+// 导航数据：包含内部路由和外部链接
 const navItems = [
-  { name: '首页' },
-  { name: '关于我' },
-  { name: '作品集' },
-  { name: '联系方式' }
+  {
+    name: '首页',
+    href: '/index',
+    targetWay: '_self'
+  },
+  {
+    name: '关于我',
+    href: 'https://859707243.xyz:21347/archives/guan-yu-wo',
+    targetWay: '_blank'
+  },
+  {
+    name: '作品集',
+    href: 'https://859707243.xyz:21347/',
+    targetWay: '_blank'
+  }
 ]
+
+/**
+ * 统一处理导航跳转逻辑
+ * @param {string} path - 路由路径或外部链接
+ * @param {string} target - 打开方式 (_blank 或 _self)
+ */
+const handleNavigation = (path, target = '_self') => {
+  // 关闭移动端菜单
+  isMobileMenuOpen.value = false
+
+  // 更新当前选中的导航项
+  const currentItem = navItems.find(item => item.href === path || item.href === path.replace(/^\/|\/$/g, ''))
+  if (currentItem) {
+    currentTab.value = currentItem.name
+  }
+
+  // 判断是否为外部链接
+  if (path.startsWith('http')) {
+    // 外部链接：使用 window.open 或 location.href
+    if (target === '_blank') {
+      window.open(path, '_blank', 'noopener,noreferrer')
+    } else {
+      window.location.href = path
+    }
+  } else {
+    // 内部路由：使用 Vue Router
+    router.push(path)
+  }
+}
 </script>
 
 <style scoped>

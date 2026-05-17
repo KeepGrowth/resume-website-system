@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-gray-900 text-gray-100 flex flex-col items-center justify-center p-6 font-sans">
-    <swiper-board/>
+    <swiper-board />
   </div>
 </template>
 

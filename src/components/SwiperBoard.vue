@@ -45,14 +45,6 @@
         <!-- 三个重点导航按钮 -->
         <div class="flex flex-col sm:flex-row gap-5 w-full sm:w-auto">
           <button
-            class="cursor-pointer group relative px-8 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(16,185,129,0.6)]">
-            作品集
-          </button>
-          <button
-            class="cursor-pointer group relative px-8 py-3 bg-yellow-500 hover:bg-yellow-400 text-white font-bold rounded-lg shadow-[0_0_20px_rgba(234,179,8,0.4)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(234,179,8,0.6)]">
-            关于我
-          </button>
-          <button
             @click="showModal=true"
             class="cursor-pointer px-8 py-3 bg-slate-700/80 hover:bg-slate-600 text-white font-bold rounded-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:bg-slate-600">
             联系方式
@@ -106,12 +98,19 @@ const showModal = ref(false)
 const myContacts = ref([
   { label: '微信', value: 'yangfan220916', icon: '💬' },
   { label: 'Email', value: 'zjun2002@outlook.com', icon: '📧' },
-  { label: 'GitHub', value: 'https://github.com/zjun-git', icon: '🐙' },
+  { label: 'GitHub', value: 'https://github.com/KeepGrowth', icon: '🐙' },
   { label: 'Gitee', value: 'https://gitee.com/zhang-junah', icon: '📝' }
 ])
 
 // 轮播数据配置
 const slides = [
+  {
+    id: 1,
+    role: 'Python开发',
+    name: '你好，我是张同学',
+    description: '致力于构建高性能的Python应用程序，为用户提高工作效率。',
+    tags: ['FastApi', 'Vue3', 'Redis', 'Docker', 'Linux']
+  },
   {
     id: 1,
     role: 'Python开发',
@@ -148,8 +147,6 @@ import {
 } from 'lucide-vue-next'
 import ContactModal from '@/components/ContactModal.vue'
 
-// 假设你的 slides 数据是通过 props 或外部引入的
-// const props = defineProps({ slides: Array, currentIndex: Number })
 
 // 简单的图标映射逻辑，你可以根据实际的标签名增加更多映射
 const getTagIcon = (tagName) => {
@@ -169,7 +166,7 @@ const getTagIcon = (tagName) => {
     'vite': Zap
   }
   // 如果找不到对应图标，默认返回一个通用图标
-  return iconMap[lowerName] || Code
+  return iconMap[lowerName] || Terminal
 }
 
 onMounted(startAutoPlay)

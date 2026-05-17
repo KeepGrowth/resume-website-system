@@ -8,12 +8,12 @@ const router = createRouter({
     {
       path: '/',
       name: 'navBar',
-      component: NavBar
+      redirect: {name:'index'}
     },
     {
       path: '/index',
       name: 'index',
-      component: Index
+      component: () => import('@/views/Index.vue')
     }
   ]
 })
