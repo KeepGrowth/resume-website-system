@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  resume-website-fronten:
+    build:
+      context: .  # 指定构建上下文为当前目录（会读取当前目录下的 Dockerfile）
+      dockerfile: Dockerfile
+    container_name: resume-website-fronten
+    ports:
+      - "8085:8000"  # 将宿主机的 8085 端口映射到容器的 8000 端口
+    restart: always  # 容器意外退出时自动重启
